@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saloni Narayansingh Rajaput | Civil Engineer &amp; Construction Manager</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090C11',
+            slateCard: '#11161F',
+            hairline: '#1E2633',
+            silverBody: '#9CA3AF',
+            amberAccent: '#F59E0B',
+            blueprintCyan: '#38BDF8',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Deep Architectural Charcoal Canvas */
+    html, body {
+      background-color: #090C11;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle architectural drafting grid wallpaper */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Subtle film grain overlay for cinematic depth */
+    .film-grain {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 0);
+      background-size: 3px 3px;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    /* Atmospheric radial vignette framing the 3D scene */
+    .hero-vignette {
+      background: radial-gradient(circle at 64% 35%, rgba(9, 12, 17, 0.06) 0%, rgba(9, 12, 17, 0.72) 68%, #090C11 100%);
+    }
+
+    /* Illuminated animated amber to white shimmer gradient */
+    @keyframes shimmerFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .shimmer-name {
+      background: linear-gradient(110deg, #FFFFFF 0%, #FFFFFF 34%, #FDE68A 50%, #F59E0B 62%, #FFFFFF 82%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerFlow 8s ease-in-out infinite;
+    }
+
+    /* Single line responsive hero name sizing */
+    .hero-name-size {
+      font-size: clamp(1.9rem, 4.4vw, 4.1rem);
+    }
+
+    /* Matte Architectural Slate Cards */
+    .arch-card {
+      background: rgba(17, 22, 31, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid #1E2633;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .arch-card:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 52px -22px rgba(245, 158, 11, 0.22);
+    }
+
+    /* Glowing Amber Callout Card */
+    .impact-glow-card {
+      background: linear-gradient(145deg, rgba(17, 22, 31, 0.96), rgba(24, 31, 44, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 60px -20px rgba(245, 158, 11, 0.22);
+    }
+
+    /* Tool pill tags */
+    .tool-pill {
+      background: rgba(9, 12, 17, 0.82);
+      border: 1px solid #1E2633;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .tool-pill:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #F8FAFC;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Bright, clearly clickable native date/time pickers */
+    input[type="date"],
+    input[type="time"] {
+      color-scheme: dark;
+      cursor: pointer;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.88) sepia(0.3) saturate(2) hue-rotate(5deg);
+      cursor: pointer;
+    }
+
+    /* Minimal custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #090C11; }
+    ::-webkit-scrollbar-thumb { background: #1E2633; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F59E0B; }
+
+    /* Modal transitions */
+    #meeting-modal.hidden { display: none; }
+    #meeting-modal { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-amberAccent/30 selection:text-amber-200 blueprint-grid">
+
+  <!-- Three.js 3D Architectural Wireframe Skyscraper & Ground Grid -->
+  <div id="three-container" class="fixed inset-0 z-0 pointer-events-none"></div>
+  <div class="fixed inset-0 z-0 pointer-events-none hero-vignette"></div>
+  <div class="fixed inset-0 z-0 film-grain"></div>
+
+  <!-- Right Side Minimalist Elevation Scroll Gauge -->
+  <aside class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-3 pointer-events-none select-none">
+    <span id="elevation-label" class="font-mono text-xs tracking-wider text-amberAccent bg-slateCard/95 border border-hairline px-2.5 py-1 rounded-md shadow-lg">
+      EL +0'-0"
+    </span>
+    <div class="relative w-[2px] h-44 bg-hairline rounded-full overflow-hidden">
+      <div id="elevation-bar" class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-blueprintCyan to-amberAccent transition-all duration-150" style="height: 4%;"></div>
+    </div>
+    <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-silverBody text-right leading-relaxed max-w-[126px]">
+      Every milestone builds a higher foundation
+    </span>
+  </aside>
+
+  <!-- Fixed Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-hairline/80">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 h-16 flex items-center justify-between">
+      <a href="#hero" class="font-semibold text-base tracking-tight text-white hover:text-amberAccent transition-colors whitespace-nowrap cursor-pointer">
+        Saloni Rajaput
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium tracking-wide text-silverBody">
+        <a href="#perspective" class="hover:text-white transition-colors cursor-pointer">Perspective</a>
+        <a href="#projects" class="hover:text-white transition-colors cursor-pointer">Projects</a>
+        <a href="#experience" class="hover:text-white transition-colors cursor-pointer">Experience</a>
+        <a href="#education" class="hover:text-white transition-colors cursor-pointer">Education</a>
+        <a href="#honors" class="hover:text-white transition-colors cursor-pointer">Honors</a>
+        <a href="#contact" class="hover:text-white transition-colors cursor-pointer">Contact</a>
+        <button type="button" data-open-modal class="px-4 py-2 rounded-full bg-amberAccent text-obsidian font-semibold hover:bg-amber-400 transition-all shadow-[0_0_20px_rgba(245,158,11,0.28)] cursor-pointer">
+          Book a Meeting
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menu-toggle" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-hairline text-slate-300 hover:text-white hover:border-amberAccent/60 transition-colors cursor-pointer">
+        <i data-lucide="menu" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-t border-hairline px-6 py-5 space-y-4 text-sm text-slate-300">
+      <a href="#perspective" class="block hover:text-amberAccent transition-colors cursor-pointer">Perspective</a>
+      <a href="#projects" class="block hover:text-amberAccent transition-colors cursor-pointer">Projects</a>
+      <a href="#experience" class="block hover:text-amberAccent transition-colors cursor-pointer">Experience</a>
+      <a href="#education" class="block hover:text-amberAccent transition-colors cursor-pointer">Education</a>
+      <a href="#honors" class="block hover:text-amberAccent transition-colors cursor-pointer">Honors</a>
+      <a href="#contact" class="block hover:text-amberAccent transition-colors cursor-pointer">Contact</a>
+      <button type="button" data-open-modal class="w-full py-2.5 rounded-full bg-amberAccent text-obsidian font-semibold cursor-pointer">
+        Book a Meeting
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 pt-28 pb-20">
+      <div class="w-full">
+        <p class="font-mono text-xs sm:text-sm tracking-[0.14em] uppercase text-blueprintCyan mb-5">
+          Procore Certified PM &nbsp;&bull;&nbsp; Los Angeles, CA
+        </p>
+
+        <!-- Single Line Responsive Name -->
+        <h1 class="hero-name-size font-extrabold tracking-tight leading-[1.08] shimmer-name sm:whitespace-nowrap mb-5">
+          Saloni Narayansingh Rajaput
+        </h1>
+
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-6">
+          Engineering the foundations of tomorrow.
+        </h2>
+
+        <p class="text-base sm:text-xl text-silverBody font-light max-w-3xl leading-relaxed mb-10">
+          A versatile civil engineer and construction manager focused on building enduring public and private infrastructure that serves humanity and develops the <span class="whitespace-nowrap">planet we share</span>.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-amberAccent text-obsidian font-semibold text-sm hover:bg-amber-400 transition-all shadow-[0_0_28px_rgba(245,158,11,0.3)] cursor-pointer">
+            View Projects
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+          <button type="button" data-open-modal class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-blueprintCyan/60 bg-slateCard/75 text-blueprintCyan font-medium text-sm hover:bg-blueprintCyan/10 hover:text-white transition-all backdrop-blur-md cursor-pointer">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Book a Meeting
+          </button>
+          <a href="mailto:salonirajaput98@gmail.com" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-hairline bg-slateCard/75 text-slate-200 font-medium text-sm hover:border-amberAccent/60 hover:text-white transition-all backdrop-blur-md cursor-pointer">
+            <i data-lucide="mail" class="w-4 h-4 text-amberAccent"></i>
+            Email Me
+          </a>
+          <a href="https://www.linkedin.com/in/saloni-rajaput" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-hairline bg-slateCard/75 text-slate-200 font-medium text-sm hover:border-blueprintCyan/60 hover:text-blueprintCyan transition-all backdrop-blur-md cursor-pointer">
+            LinkedIn
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-20 flex items-center gap-3 text-silverBody/70 font-mono text-[11px] uppercase tracking-[0.2em]">
+        <span class="w-8 h-[1px] bg-hairline"></span>
+        Scroll to explore impact
+      </div>
+    </section>
+
+    <!-- ==================== CINEMATIC NUMBERS STRIP ==================== -->
+    <section id="impact-numbers" class="py-16 sm:py-20 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="arch-card rounded-2xl p-7">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-mono">
+            $<span class="counter" data-target="195">0</span>M
+          </div>
+          <p class="text-xs sm:text-sm text-silverBody mt-3">Seismic Retrofit Exposure</p>
+        </div>
+
+        <div class="arch-card rounded-2xl p-7">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white font-mono">
+            $<span class="counter" data-target="175">0</span>M
+          </div>
+          <p class="text-xs sm:text-sm text-silverBody mt-3">Capital Portfolio Controls</p>
+        </div>
+
+        <div class="arch-card rounded-2xl p-7">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-amberAccent font-mono">
+            <span class="counter" data-target="20">0</span>%
+          </div>
+          <p class="text-xs sm:text-sm text-silverBody mt-3">Rework Reduction</p>
+        </div>
+
+        <div class="arch-card rounded-2xl p-7">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-blueprintCyan font-mono">
+            <span class="counter" data-target="10000">0</span>+
+          </div>
+          <p class="text-xs sm:text-sm text-silverBody mt-3">Lives Impacted</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 00 // PERSPECTIVE ==================== -->
+    <section id="perspective" class="py-20 sm:py-24 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberAccent mb-5">
+          PERSPECTIVE
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.2] text-white mb-9 max-w-5xl">
+          After billions of years of evolution, construction is how humans transform their vision into reality and shape the future of our planet.
+        </h2>
+        <blockquote class="pl-6 sm:pl-8 border-l-2 border-blueprintCyan text-base sm:text-xl text-silverBody font-light leading-relaxed max-w-5xl">
+          I see this planet as a rare gift and human progress as a responsibility. Civil engineering gives people ways to live, move, learn, and thrive together. I take a long view of every project, understand the need, study the choices, and build something that serves communities and future generations.
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ==================== PURPOSE BEFORE THE PLAN ==================== -->
+    <section id="purpose" class="py-24 lg:py-28 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal">
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-blueprintCyan mb-4">
+            00 // PURPOSE BEFORE THE PLAN
+          </p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.15] text-white mb-6">
+            Before I open a model, I ask what matters.
+          </h2>
+          <p class="text-lg text-silverBody font-light leading-relaxed max-w-2xl">
+            I study the project’s purpose, the people who will use it, the full cost of delivering and operating it, and the smarter ways to reach the same outcome. A strong plan makes the work safer, more useful, and more efficient.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 divide-y divide-hairline border-t border-b border-hairline">
+          <div class="py-5 flex items-baseline gap-6">
+            <span class="font-mono text-sm text-amberAccent shrink-0">01</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Purpose</h3>
+              <p class="text-sm text-silverBody mt-1">What problem must this project solve?</p>
+            </div>
+          </div>
+          <div class="py-5 flex items-baseline gap-6">
+            <span class="font-mono text-sm text-amberAccent shrink-0">02</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">People</h3>
+              <p class="text-sm text-silverBody mt-1">Who depends on it every day?</p>
+            </div>
+          </div>
+          <div class="py-5 flex items-baseline gap-6">
+            <span class="font-mono text-sm text-amberAccent shrink-0">03</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Value</h3>
+              <p class="text-sm text-silverBody mt-1">Where can cost and time be saved?</p>
+            </div>
+          </div>
+          <div class="py-5 flex items-baseline gap-6">
+            <span class="font-mono text-sm text-amberAccent shrink-0">04</span>
+            <div>
+              <h3 class="text-lg font-semibold text-white">Delivery</h3>
+              <p class="text-sm text-silverBody mt-1">What safer, more efficient option works?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 // FEATURED PROJECTS (Wide 3-Column Grid) ==================== -->
+    <section id="projects" class="py-20 sm:py-24 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="mb-12 reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-blueprintCyan mb-3">
+            01 // SELECTED WORK
+          </p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+            Featured Projects
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-silverBody">Click any card to open the official project page.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Project 1 -->
+        <a href="https://engineering.lacity.gov/about-us/major-projects/sixth-street-viaduct-parc" target="_blank" rel="noopener noreferrer" class="group arch-card rounded-2xl overflow-hidden flex flex-col reveal cursor-pointer">
+          <div class="relative h-44 bg-obsidian/80 border-b border-hairline flex items-center justify-center p-5">
+            <span class="absolute top-4 right-4 text-silverBody group-hover:text-amberAccent transition-colors">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+            <svg viewBox="0 0 360 120" class="w-full h-full max-w-[300px]" fill="none">
+              <path d="M12 96 Q 90 14 180 96 Q 270 14 348 96" stroke="#F59E0B" stroke-width="2" />
+              <line x1="8" y1="84" x2="352" y2="84" stroke="#E2E8F0" stroke-width="1.4" />
+              <line x1="65" y1="54" x2="65" y2="84" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 3" />
+              <line x1="115" y1="52" x2="115" y2="84" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 3" />
+              <line x1="245" y1="52" x2="245" y2="84" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 3" />
+              <line x1="295" y1="54" x2="295" y2="84" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 3" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-blueprintCyan mb-1.5">Downtown Los Angeles, CA</p>
+            <h3 class="text-lg font-semibold text-white group-hover:text-amberAccent transition-colors mb-2">Sixth Street Viaduct and PARC</h3>
+            <p class="text-sm text-silverBody leading-relaxed">Iconic viaduct municipal connectivity, site visits, meeting minutes, and field coordination.</p>
+          </div>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="https://www.cityofpasadena.net/library/central-library-earthquake-retrofit/" target="_blank" rel="noopener noreferrer" class="group arch-card rounded-2xl overflow-hidden flex flex-col reveal cursor-pointer">
+          <div class="relative h-44 bg-obsidian/80 border-b border-hairline flex items-center justify-center p-5">
+            <span class="absolute top-4 right-4 text-silverBody group-hover:text-amberAccent transition-colors">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+            <svg viewBox="0 0 360 120" class="w-full h-full max-w-[300px]" fill="none">
+              <path d="M126 56 A 54 38 0 0 1 234 56" stroke="#F59E0B" stroke-width="1.8" fill="rgba(245,158,11,0.06)" />
+              <rect x="82" y="56" width="196" height="44" stroke="#38BDF8" stroke-width="1.3" fill="rgba(56,189,248,0.04)" />
+              <line x1="114" y1="56" x2="114" y2="100" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="3 3" />
+              <line x1="246" y1="56" x2="246" y2="100" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="3 3" />
+              <line x1="48" y1="100" x2="312" y2="100" stroke="#E2E8F0" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-blueprintCyan mb-1.5">Pasadena, CA</p>
+            <h3 class="text-lg font-semibold text-white group-hover:text-amberAccent transition-colors mb-2">Pasadena Central Library Seismic Retrofit</h3>
+            <p class="text-sm text-silverBody leading-relaxed">Field QA and QC inspections, structural wall compliance, and stay within cost methods.</p>
+          </div>
+        </a>
+
+        <!-- Project 3 -->
+        <a href="https://www.ladwp.com/community/construction-projects/other/stormwater-capture-parks-program" target="_blank" rel="noopener noreferrer" class="group arch-card rounded-2xl overflow-hidden flex flex-col reveal cursor-pointer">
+          <div class="relative h-44 bg-obsidian/80 border-b border-hairline flex items-center justify-center p-5">
+            <span class="absolute top-4 right-4 text-silverBody group-hover:text-amberAccent transition-colors">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+            <svg viewBox="0 0 360 120" class="w-full h-full max-w-[300px]" fill="none">
+              <rect x="28" y="18" width="304" height="84" rx="10" stroke="#1E2633" stroke-width="1.2" />
+              <path d="M28 74 C 110 30, 210 96, 332 46" stroke="#38BDF8" stroke-width="1.8" />
+              <path d="M28 88 C 130 58, 230 100, 332 66" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 4" />
+              <circle cx="116" cy="54" r="14" stroke="#38BDF8" stroke-width="1" fill="rgba(56,189,248,0.08)" />
+              <circle cx="250" cy="70" r="18" stroke="#F59E0B" stroke-width="1" fill="rgba(245,158,11,0.07)" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-blueprintCyan mb-1.5">East San Fernando Valley, CA</p>
+            <h3 class="text-lg font-semibold text-white group-hover:text-amberAccent transition-colors mb-2">Valley Plaza Park North</h3>
+            <p class="text-sm text-silverBody leading-relaxed">Bidding meetings, project partnering sessions, and subcontractor extra cost removal.</p>
+          </div>
+        </a>
+
+        <!-- Project 4 -->
+        <a href="https://www.ladwp.com/community/construction-projects/other/stormwater-capture-parks-program" target="_blank" rel="noopener noreferrer" class="group arch-card rounded-2xl overflow-hidden flex flex-col reveal cursor-pointer">
+          <div class="relative h-44 bg-obsidian/80 border-b border-hairline flex items-center justify-center p-5">
+            <span class="absolute top-4 right-4 text-silverBody group-hover:text-amberAccent transition-colors">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+            <svg viewBox="0 0 360 120" class="w-full h-full max-w-[300px]" fill="none">
+              <polygon points="40,94 110,36 210,72 280,28 320,94" stroke="#38BDF8" stroke-width="1.4" fill="rgba(56,189,248,0.06)" />
+              <line x1="40" y1="74" x2="320" y2="74" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="4 4" />
+              <circle cx="110" cy="36" r="4" fill="#F59E0B" />
+              <circle cx="280" cy="28" r="4" fill="#38BDF8" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-blueprintCyan mb-1.5">East San Fernando Valley, CA</p>
+            <h3 class="text-lg font-semibold text-white group-hover:text-amberAccent transition-colors mb-2">Valley Plaza Park South</h3>
+            <p class="text-sm text-silverBody leading-relaxed">Cost estimation, bid negotiation support, and contractor baseline alignment.</p>
+          </div>
+        </a>
+
+        <!-- Project 5 -->
+        <a href="https://www.ladwp.com/community/construction-projects/other/stormwater-capture-parks-program" target="_blank" rel="noopener noreferrer" class="group arch-card rounded-2xl overflow-hidden flex flex-col reveal cursor-pointer">
+          <div class="relative h-44 bg-obsidian/80 border-b border-hairline flex items-center justify-center p-5">
+            <span class="absolute top-4 right-4 text-silverBody group-hover:text-amberAccent transition-colors">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+            <svg viewBox="0 0 360 120" class="w-full h-full max-w-[300px]" fill="none">
+              <polygon points="56,92 56,50 180,22 304,50 304,92" stroke="#38BDF8" stroke-width="1.4" fill="rgba(56,189,248,0.05)" />
+              <rect x="96" y="60" width="44" height="32" stroke="#F59E0B" stroke-width="1.2" />
+              <rect x="158" y="60" width="44" height="32" stroke="#38BDF8" stroke-width="1.2" />
+              <rect x="220" y="60" width="44" height="32" stroke="#F59E0B" stroke-width="1.2" />
+              <line x1="34" y1="92" x2="326" y2="92" stroke="#E2E8F0" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-blueprintCyan mb-1.5">Pacoima, CA</p>
+            <h3 class="text-lg font-semibold text-white group-hover:text-amberAccent transition-colors mb-2">David M. Gonzales Recreation Center</h3>
+            <p class="text-sm text-silverBody leading-relaxed">Saved multiple costs by auditing GC submissions against contract documents.</p>
+          </div>
+        </a>
+
+        <!-- Project 6 -->
+        <a href="https://cd6.lacity.gov/infrastructure-projects/" target="_blank" rel="noopener noreferrer" class="group arch-card rounded-2xl overflow-hidden flex flex-col reveal cursor-pointer">
+          <div class="relative h-44 bg-obsidian/80 border-b border-hairline flex items-center justify-center p-5">
+            <span class="absolute top-4 right-4 text-silverBody group-hover:text-amberAccent transition-colors">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+            <svg viewBox="0 0 360 120" class="w-full h-full max-w-[300px]" fill="none">
+              <rect x="52" y="20" width="256" height="80" rx="6" stroke="#38BDF8" stroke-width="1.3" fill="rgba(56,189,248,0.04)" />
+              <line x1="180" y1="20" x2="180" y2="100" stroke="#1E2633" stroke-width="1.2" />
+              <circle cx="180" cy="60" r="18" stroke="#F59E0B" stroke-width="1.5" />
+              <rect x="52" y="42" width="32" height="36" stroke="#38BDF8" stroke-width="1" />
+              <rect x="276" y="42" width="32" height="36" stroke="#38BDF8" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <p class="font-mono text-xs text-blueprintCyan mb-1.5">Sun Valley, CA</p>
+            <h3 class="text-lg font-semibold text-white group-hover:text-amberAccent transition-colors mb-2">Fernangeles Park</h3>
+            <p class="text-sm text-silverBody leading-relaxed">Multi agency permitting, utility clearance coordination, and inspection tracking.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Overall Program Impact Callout -->
+      <div class="mt-10 impact-glow-card rounded-2xl p-8 sm:p-10 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberAccent mb-3">
+          Overall Program Impact
+        </p>
+        <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-3">
+          About 571 million gallons of stormwater captured each year
+        </h3>
+        <p class="text-sm sm:text-base text-silverBody font-light leading-relaxed max-w-4xl mb-6">
+          LADWP Stormwater Capture Parks Program pairs local water supply and water quality improvements with park upgrades across the East San Fernando Valley.
+        </p>
+        <a href="https://www.ladwp.com/community/construction-projects/other/stormwater-capture-parks-program" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-amberAccent hover:text-amber-300 transition-colors cursor-pointer">
+          Read the LADWP program overview &#8599;
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 02 // FIELD EXPERIENCE ==================== -->
+    <section id="experience" class="py-20 sm:py-24 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="mb-12 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-blueprintCyan mb-3">
+          02 // FIELD EXPERIENCE
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+          Experience Timeline
+        </h2>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Role 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-start reveal">
+          <div class="lg:col-span-2 pt-1 lg:pt-7 font-mono text-xs tracking-wider text-silverBody">
+            Jun 2026 to Aug 2026
+          </div>
+          <div class="lg:col-span-10 arch-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+              <h3 class="text-lg sm:text-xl font-semibold text-white">Student Engineer IV</h3>
+              <span class="font-mono text-xs text-silverBody">Los Angeles, CA</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="text-sm font-medium text-blueprintCyan">City of Los Angeles Bureau of Engineering (Owner &amp; CM Division)</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amberAccent/15 text-amberAccent border border-amberAccent/30">
+                #2 U.S. Municipal Agency (City of LA)
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-silverBody leading-relaxed list-disc pl-5 marker:text-amberAccent">
+              <li>Capital Portfolio Controls ($175M) Supported preconstruction, bid evaluation, contract negotiation support, and bid compliance verification against contract specifications, rules, and threshold limits across complex public infrastructure, stormwater, and facility development programs.</li>
+              <li>Critical Path &amp; Schedule Risk Management Reviewed Primavera P6 master schedules and 3 week look aheads to isolate critical path bottlenecks, track long lead milestones, and update cost to complete forecasts.</li>
+              <li>End to End Document &amp; Cost Control Tracked end to end RFI, submittal, change order, and allowance order workflows, reviewed contractor pay applications, and verified field quantities against contract baselines.</li>
+              <li>Multi Agency Permitting &amp; Compliance Coordinated technical field resolutions, inspections, and testing approvals across contractors, design engineers, LADWP, LADBS, and Bureau of Contract Administration (BCA).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-start reveal">
+          <div class="lg:col-span-2 pt-1 lg:pt-7 font-mono text-xs tracking-wider text-silverBody">
+            Jan 2026 to Mar 2026
+          </div>
+          <div class="lg:col-span-10 arch-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+              <h3 class="text-lg sm:text-xl font-semibold text-white">Field Engineering Mentee (Part Time)</h3>
+              <span class="font-mono text-xs text-silverBody">Pasadena, CA</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="text-sm font-medium text-blueprintCyan">PCL Construction (General Contractor)</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amberAccent/15 text-amberAccent border border-amberAccent/30">
+                #4 in Top 400 GCs in the US 2026
+              </span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-silverBody leading-relaxed list-disc pl-5 marker:text-amberAccent">
+              <li>Complex Structural Retrofit ($195M Central Library Seismic Retrofit) Shadowed field QA and QC walks and gained exposure to structural wall chipping and concrete overlay inspection workflows against engineering specifications.</li>
+              <li>Subcontractor &amp; Field Controls Exposure Observed and learned trade coordination, specification compliance reviews, quantity takeoffs, cost estimating, and look ahead scheduling on an active, high tolerance structural retrofit.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-start reveal">
+          <div class="lg:col-span-2 pt-1 lg:pt-7 font-mono text-xs tracking-wider text-silverBody">
+            Aug 2025 to Aug 2026
+          </div>
+          <div class="lg:col-span-10 arch-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+              <h3 class="text-lg sm:text-xl font-semibold text-white">Graduate Teaching Assistant</h3>
+              <span class="font-mono text-xs text-silverBody">Los Angeles, CA</span>
+            </div>
+            <p class="text-sm font-medium text-blueprintCyan mb-5">
+              University of Southern California (Viterbi School of Engineering)
+            </p>
+            <ul class="space-y-2.5 text-sm text-silverBody leading-relaxed list-disc pl-5 marker:text-amberAccent">
+              <li>Evaluated technical coursework and exams for 45 to 50 graduate construction engineering students per semester, partnering with faculty to standardize technical grading rubrics and deliver actionable engineering feedback.</li>
+              <li>Maintained accurate grading records, managed timely assessment turnaround, and led office hour review sessions to clarify complex construction engineering problem sets.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 4 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-start reveal">
+          <div class="lg:col-span-2 pt-1 lg:pt-7 font-mono text-xs tracking-wider text-silverBody">
+            Apr 2022 to Sep 2023
+          </div>
+          <div class="lg:col-span-10 arch-card rounded-2xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+              <h3 class="text-lg sm:text-xl font-semibold text-white">Junior Field &amp; Project Engineer</h3>
+              <span class="font-mono text-xs text-silverBody">Kolhapur, India</span>
+            </div>
+            <p class="text-sm font-medium text-blueprintCyan mb-5">
+              Shri Varadshiddhi Construction Co. (General Contractor)
+            </p>
+            <ul class="space-y-2.5 text-sm text-silverBody leading-relaxed list-disc pl-5 marker:text-amberAccent">
+              <li>End to End Infrastructure Delivery ($1.2M to $3.5M) Executed field operations for reinforced concrete municipal water storage facilities (2 to 7 million liters serving 10,000+ residents), achieving 85 to 90% on time milestone delivery.</li>
+              <li>Constructability &amp; 20% Rework Reduction Performed structural drawing reviews and rigorous pre pour inspections, resolving rebar detailing and alignment clashes prior to concrete placement to cut corrective rework by 20%.</li>
+              <li>Resource &amp; Cost Optimization Coordinated daily labor allocation, material procurement tracking, and quantity verification to protect project margins and maintain strict adherence to baseline budgets and schedules.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 // TOOLS FOR THE WHOLE BUILD ==================== -->
+    <section id="tools" class="py-24 lg:py-28 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="mb-12 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-blueprintCyan mb-3">
+          03 // TECHNICAL SPECIFICATION
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+          Tools for the Whole Build
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div class="arch-card h-full rounded-2xl p-8 flex flex-col reveal">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="font-mono text-xs text-blueprintCyan bg-blueprintCyan/10 border border-blueprintCyan/30 px-2.5 py-0.5 rounded">01</span>
+            <h3 class="text-lg font-semibold text-white">VDC, BIM &amp; CAD</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Revit</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Navisworks Clash Detection</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">AutoCAD 2D and 3D</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Synchro 4D</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Solibri</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Bluebeam Revu</span>
+          </div>
+        </div>
+
+        <div class="arch-card h-full rounded-2xl p-8 flex flex-col reveal">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="font-mono text-xs text-blueprintCyan bg-blueprintCyan/10 border border-blueprintCyan/30 px-2.5 py-0.5 rounded">02</span>
+            <h3 class="text-lg font-semibold text-white">Scheduling &amp; Controls</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Primavera P6 CPM</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Resource Loading</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Microsoft Project</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Procore</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">SharePoint</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">E2020</span>
+          </div>
+        </div>
+
+        <div class="arch-card h-full rounded-2xl p-8 flex flex-col reveal">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="font-mono text-xs text-blueprintCyan bg-blueprintCyan/10 border border-blueprintCyan/30 px-2.5 py-0.5 rounded">03</span>
+            <h3 class="text-lg font-semibold text-white">Cost &amp; Commercial</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Excel</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Quantity Takeoffs</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Cost Estimating</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Xactimate</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Bid Evaluation</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Change and Allowance Orders</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Pay Applications</span>
+          </div>
+        </div>
+
+        <div class="arch-card h-full rounded-2xl p-8 flex flex-col reveal">
+          <div class="flex items-center gap-3 mb-5">
+            <span class="font-mono text-xs text-blueprintCyan bg-blueprintCyan/10 border border-blueprintCyan/30 px-2.5 py-0.5 rounded">04</span>
+            <h3 class="text-lg font-semibold text-white">Field Execution &amp; QA and QC</h3>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">RFIs</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Submittals</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Structural and Civil Specs</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">Pre pour Inspections</span>
+            <span class="tool-pill font-mono text-xs text-slate-300 px-3 py-1.5 rounded-lg">LADWP, LADBS, BCA Permitting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section id="education" class="py-16 sm:py-20 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="mb-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberAccent mb-2.5">
+          Academics
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+          Education
+        </h2>
+      </div>
+
+      <div class="divide-y divide-hairline">
+        <div class="py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 reveal">
+          <div>
+            <h3 class="text-lg sm:text-xl font-semibold text-white">Master of Science in Construction Engineering</h3>
+            <p class="text-sm sm:text-base text-silverBody mt-1">
+              <a href="https://www.usc.edu/" target="_blank" rel="noopener noreferrer" class="text-blueprintCyan hover:text-white underline underline-offset-4 transition-colors cursor-pointer">University of Southern California</a>
+              <span class="mx-2 text-hairline">|</span>
+              Los Angeles, CA
+            </p>
+          </div>
+          <span class="font-mono text-xs sm:text-sm text-amberAccent shrink-0">Jan 2025 to Aug 2026</span>
+        </div>
+
+        <div class="py-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 reveal">
+          <div>
+            <h3 class="text-lg sm:text-xl font-semibold text-white">Bachelor of Engineering in Civil Engineering</h3>
+            <p class="text-sm sm:text-base text-silverBody mt-1">
+              <a href="https://www.unishivaji.ac.in/" target="_blank" rel="noopener noreferrer" class="text-blueprintCyan hover:text-white underline underline-offset-4 transition-colors cursor-pointer">Shivaji University</a>
+              <span class="mx-2 text-hairline">|</span>
+              Kolhapur, India
+            </p>
+          </div>
+          <span class="font-mono text-xs sm:text-sm text-amberAccent shrink-0">Aug 2018 to Mar 2021</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HONORS & SCHOLARSHIPS (8 UNIFORM CARDS) ==================== -->
+    <section id="honors" class="py-16 sm:py-20 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="mb-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-blueprintCyan mb-2.5">
+          Recognition
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+          Honors &amp; Scholarships
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">USC CEE Emami Scholarship ($15,000)</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Academic excellence and leadership in civil and environmental engineering.</p>
+        </div>
+
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">2026 CMAA Foundation Scholarship</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Excellence and promise in construction management.</p>
+        </div>
+
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">Construction Management Association of America (CMAA) Scholarship</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Dedication to advancing the construction management profession.</p>
+        </div>
+
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">American Society of Civil Engineers (ASCE) &amp; INWED Scholarship</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Recognition for women advancing civil engineering.</p>
+        </div>
+
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">American Public Works Association (APWA) Scholarship</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Commitment to public infrastructure and civic engineering.</p>
+        </div>
+
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">Associated General Contractors of California (AGC California) Scholarship</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Excellence in construction leadership.</p>
+        </div>
+
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">Women's Transportation Seminar (WTS International) Scholarship</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Advancing women in transportation and construction management.</p>
+        </div>
+
+        <div class="bg-[#11161F] border border-[#1E2633] rounded-2xl p-7 flex flex-col justify-between reveal hover:border-amberAccent/50 transition-colors">
+          <h3 class="text-white font-semibold text-lg md:text-xl leading-snug">Pi Kappa Alpha Merit Scholarship</h3>
+          <p class="text-silverBody text-sm md:text-base mt-3 leading-relaxed">Leadership and academic merit.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERSHIP & BEYOND ENGINEERING ==================== -->
+    <section id="leadership" class="py-16 sm:py-20 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80">
+      <div class="mb-8 reveal">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberAccent mb-2.5">
+          Community &amp; Athletics
+        </p>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white mb-4">
+          Leadership &amp; Beyond Engineering
+        </h2>
+        <p class="text-base sm:text-lg text-silverBody leading-relaxed max-w-5xl">
+          Elected Graduate Senator, USC Viterbi CEE Department, USC Viterbi and Women in Engineering Mentor, Fundraiser Board and Intercollegiate Competitor, USC Ultimate Frisbee.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+        <!-- USC Ultimate Frisbee Card -->
+        <a href="https://www.instagram.com/reel/Df4wLVdRL19/?knvt=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer" class="md:col-span-7 arch-card rounded-2xl overflow-hidden group flex flex-col sm:flex-row reveal cursor-pointer">
+          <div class="sm:w-1/2 h-56 sm:h-auto bg-obsidian relative overflow-hidden">
+            <img
+              src="frisbee-team.jpg"
+              alt="USC Ultimate Frisbee Team"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x480/11161F/38BDF8?text=USC+Ultimate+Frisbee';"
+            />
+          </div>
+          <div class="sm:w-1/2 p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-amberAccent bg-amberAccent/15 border border-amberAccent/30 px-2.5 py-0.5 rounded-full">Team Reel</span>
+              <h3 class="text-xl font-semibold text-white group-hover:text-amberAccent transition-colors mt-3 mb-2">
+                USC Ultimate Frisbee
+              </h3>
+              <p class="text-sm text-silverBody leading-relaxed">
+                Fundraiser Board and Intercollegiate Competitor taking on UCLA, UC Irvine, and UC Davis.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-blueprintCyan group-hover:text-white transition-colors mt-5">
+              Watch the team reel
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </a>
+
+        <!-- Photography Hobby Card -->
+        <a href="https://www.instagram.com/dearworldfilms/" target="_blank" rel="noopener noreferrer" class="md:col-span-5 arch-card rounded-2xl p-7 flex flex-col justify-between group reveal cursor-pointer">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-blueprintCyan bg-blueprintCyan/10 border border-blueprintCyan/30 px-2.5 py-0.5 rounded-full">Photography Hobby</span>
+            <h3 class="text-xl font-semibold text-white group-hover:text-amberAccent transition-colors mt-3 mb-2">
+              @dearworldfilms
+            </h3>
+            <p class="text-sm text-silverBody leading-relaxed">
+              “I see this planet as a magical gift to humanity.” Capturing light, geometry, and urban life through a cinematic lens.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-amberAccent group-hover:text-amber-300 transition-colors mt-5">
+            Visit Instagram
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== CLOSING FINALE ==================== -->
+    <section id="contact" class="py-28 sm:py-36 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 border-t border-hairline/80 text-center">
+      <div class="reveal max-w-6xl mx-auto">
+        <h2 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight shimmer-name mb-8">
+          Ready to build for humanity.
+        </h2>
+        <p class="text-base sm:text-xl text-silverBody font-light leading-relaxed mb-14 max-w-3xl mx-auto">
+          Let’s connect to discuss infrastructure delivery, project controls, and engineering roles that shape the future.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7 mb-16">
+          <button type="button" data-open-modal class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-amberAccent text-obsidian font-semibold text-sm hover:bg-amber-400 transition-all shadow-[0_0_28px_rgba(245,158,11,0.3)] cursor-pointer">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Book a Meeting
+          </button>
+          <a href="mailto:salonirajaput98@gmail.com" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-hairline bg-slateCard/80 text-slate-200 font-medium text-sm hover:border-amberAccent/60 hover:text-white transition-all backdrop-blur-md cursor-pointer">
+            <i data-lucide="mail" class="w-4 h-4 text-amberAccent"></i>
+            Email Me
+          </a>
+          <a href="https://www.linkedin.com/in/saloni-rajaput" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-hairline bg-slateCard/80 text-slate-200 font-medium text-sm hover:border-blueprintCyan/60 hover:text-blueprintCyan transition-all backdrop-blur-md cursor-pointer">
+            LinkedIn
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <a href="tel:2132840083" class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-hairline bg-slateCard/80 text-slate-200 font-medium text-sm hover:border-blueprintCyan/60 hover:text-blueprintCyan transition-all backdrop-blur-md cursor-pointer">
+            <i data-lucide="phone" class="w-4 h-4 text-blueprintCyan"></i>
+            (213) 284-0083
+          </a>
+        </div>
+
+        <!-- Open to All Construction Sectors -->
+        <div class="pt-12 border-t border-hairline/70">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-silverBody mb-6">
+            Open to All Construction Sectors
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-mono text-slate-300">
+            <span class="px-5 py-2.5 rounded-full bg-slateCard border border-hairline">Commercial &amp; Building</span>
+            <span class="px-5 py-2.5 rounded-full bg-slateCard border border-hairline">Heavy Civil &amp; Infrastructure</span>
+            <span class="px-5 py-2.5 rounded-full bg-slateCard border border-hairline">Industrial &amp; Energy</span>
+            <span class="px-5 py-2.5 rounded-full bg-slateCard border border-hairline">Water &amp; Environmental</span>
+            <span class="px-5 py-2.5 rounded-full bg-slateCard border border-hairline">Residential &amp; Mixed Use</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-hairline bg-obsidian/95 backdrop-blur-xl py-8">
+      <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-16 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-silverBody">
+        <p>&copy; 2026 Saloni Narayansingh Rajaput &bull; Built for human progress and the <span class="whitespace-nowrap">planet we share</span>.</p>
+        <p>Los Angeles, CA</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== INTERACTIVE "BOOK A MEETING" MODAL ==================== -->
+  <div id="meeting-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md">
+    <div class="relative z-50 w-full max-w-lg rounded-2xl bg-slateCard border border-hairline p-6 sm:p-8 shadow-2xl">
+      <button type="button" id="close-modal" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-lg text-silverBody hover:text-white hover:bg-obsidian/60 transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberAccent mb-2">Easy Scheduling</p>
+      <h3 class="text-2xl font-semibold text-white mb-1.5">Book a Meeting</h3>
+      <p class="text-sm text-silverBody mb-6">Pick a quick PST slot or choose any custom time that works for you.</p>
+
+      <form id="meeting-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="guest-name" class="block text-xs font-mono uppercase tracking-wider text-silverBody mb-1.5">Your Name</label>
+            <input id="guest-name" type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-hairline text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amberAccent cursor-text" />
+          </div>
+          <div>
+            <label for="guest-email" class="block text-xs font-mono uppercase tracking-wider text-silverBody mb-1.5">Your Email</label>
+            <input id="guest-email" type="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-hairline text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amberAccent cursor-text" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="meeting-date" class="block text-xs font-mono uppercase tracking-wider text-silverBody mb-1.5">Date</label>
+            <input id="meeting-date" type="date" required class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-hairline text-sm text-white focus:outline-none focus:border-amberAccent cursor-pointer" />
+          </div>
+          <div>
+            <label for="meeting-time" class="block text-xs font-mono uppercase tracking-wider text-silverBody mb-1.5">Custom Time (PST)</label>
+            <input id="meeting-time" type="time" required value="11:00" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-hairline text-sm text-white focus:outline-none focus:border-amberAccent cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Quick Select PST Time Pills -->
+        <div>
+          <span class="block text-xs font-mono uppercase tracking-wider text-silverBody mb-2">Quick Select PST Times</span>
+          <div id="time-pills" class="flex flex-wrap gap-2">
+            <button type="button" data-time="09:00" class="time-pill px-3 py-1.5 rounded-lg border border-hairline bg-obsidian text-xs font-mono text-slate-300 hover:border-amberAccent hover:text-white transition-colors cursor-pointer">9:00 AM</button>
+            <button type="button" data-time="11:00" class="time-pill px-3 py-1.5 rounded-lg border border-amberAccent bg-amberAccent/15 text-xs font-mono text-amberAccent cursor-pointer">11:00 AM</button>
+            <button type="button" data-time="13:30" class="time-pill px-3 py-1.5 rounded-lg border border-hairline bg-obsidian text-xs font-mono text-slate-300 hover:border-amberAccent hover:text-white transition-colors cursor-pointer">1:30 PM</button>
+            <button type="button" data-time="15:00" class="time-pill px-3 py-1.5 rounded-lg border border-hairline bg-obsidian text-xs font-mono text-slate-300 hover:border-amberAccent hover:text-white transition-colors cursor-pointer">3:00 PM</button>
+            <button type="button" data-time="16:30" class="time-pill px-3 py-1.5 rounded-lg border border-hairline bg-obsidian text-xs font-mono text-slate-300 hover:border-amberAccent hover:text-white transition-colors cursor-pointer">4:30 PM</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="guest-note" class="block text-xs font-mono uppercase tracking-wider text-silverBody mb-1.5">Meeting Topic</label>
+          <input id="guest-note" type="text" required placeholder="Project Engineer role or collaboration" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-hairline text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amberAccent cursor-text" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <button type="button" id="send-email-btn" class="w-full py-3 rounded-full bg-amberAccent text-obsidian font-semibold text-sm hover:bg-amber-400 transition-all shadow-[0_0_24px_rgba(245,158,11,0.28)] cursor-pointer">
+            Send Invite via Email
+          </button>
+          <button type="button" id="add-gcal-btn" class="w-full py-3 rounded-full border border-blueprintCyan/60 bg-obsidian text-blueprintCyan font-semibold text-sm hover:bg-blueprintCyan/10 hover:text-white transition-all cursor-pointer">
+            Add to Google Calendar
+          </button>
+        </div>
+
+        <div id="meeting-feedback" class="hidden text-center text-xs text-blueprintCyan pt-1"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    mobileNav.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // Scroll reveal animation observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Scroll triggered count up animation for the numbers strip
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1600;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toLocaleString();
+        }
+        requestAnimationFrame(tick);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    // Right side elevation scroll gauge
+    const elevationBar = document.getElementById('elevation-bar');
+    const elevationLabel = document.getElementById('elevation-label');
+    let scrollProgress = 0;
+
+    function updateElevation() {
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      scrollProgress = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      const feet = Math.round(scrollProgress * 150);
+      if (elevationBar) elevationBar.style.height = Math.max(Math.round(scrollProgress * 100), 4) + '%';
+      if (elevationLabel) elevationLabel.textContent = `EL +${feet}'-0"`;
+    }
+    window.addEventListener('scroll', updateElevation, { passive: true });
+    updateElevation();
+
+    // ==================== BOOK A MEETING MODAL ====================
+    const modal = document.getElementById('meeting-modal');
+    const meetingDateInput = document.getElementById('meeting-date');
+    const meetingTimeInput = document.getElementById('meeting-time');
+    const meetingFeedback = document.getElementById('meeting-feedback');
+    const timePills = document.querySelectorAll('.time-pill');
+
+    // Default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    meetingDateInput.value = tomorrow.toISOString().split('T')[0];
+
+    document.querySelectorAll('[data-open-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        meetingFeedback.classList.add('hidden');
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Quick select PST time pills
+    timePills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        meetingTimeInput.value = pill.dataset.time;
+        timePills.forEach(p => {
+          p.classList.remove('border-amberAccent', 'bg-amberAccent/15', 'text-amberAccent');
+          p.classList.add('border-hairline', 'bg-obsidian', 'text-slate-300');
+        });
+        pill.classList.add('border-amberAccent', 'bg-amberAccent/15', 'text-amberAccent');
+        pill.classList.remove('border-hairline', 'bg-obsidian', 'text-slate-300');
+      });
+    });
+
+    function getMeetingData() {
+      const name = document.getElementById('guest-name').value.trim() || 'Guest';
+      const email = document.getElementById('guest-email').value.trim() || '';
+      const dateStr = meetingDateInput.value;
+      const timeStr = meetingTimeInput.value || '11:00';
+      const note = document.getElementById('guest-note').value.trim() || 'Portfolio Introduction';
+      return { name, email, dateStr, timeStr, note };
+    }
+
+    function formatGCalDate(dateStr, timeStr, addMinutes = 0) {
+      const [y, mo, d] = dateStr.split('-').map(Number);
+      const [h, mi] = timeStr.split(':').map(Number);
+      const dt = new Date(y, mo - 1, d, h, mi + addMinutes, 0);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+    }
+
+    document.getElementById('send-email-btn').addEventListener('click', () => {
+      const { name, email, dateStr, timeStr, note } = getMeetingData();
+      const subject = `Meeting Request for ${name} and Saloni Rajaput`;
+      const body = `Hi Saloni,\n\nI would like to schedule a meeting.\n\nName: ${name}\nEmail: ${email}\nDate: ${dateStr}\nTime: ${timeStr} PST\nTopic: ${note}\n`;
+      window.location.href = `mailto:salonirajaput98@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      meetingFeedback.textContent = 'Opening your email client with the meeting details.';
+      meetingFeedback.classList.remove('hidden');
+    });
+
+    document.getElementById('add-gcal-btn').addEventListener('click', () => {
+      const { name, email, dateStr, timeStr, note } = getMeetingData();
+      const startStr = formatGCalDate(dateStr, timeStr, 0);
+      const endStr = formatGCalDate(dateStr, timeStr, 30);
+      const title = `Meeting for ${name} and Saloni Rajaput`;
+      const details = `Scheduled via Saloni Rajaput portfolio.\nGuest ${name} (${email})\nTopic ${note}`;
+      const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startStr}/${endStr}&details=${encodeURIComponent(details)}&add=salonirajaput98@gmail.com${email ? ',' + encodeURIComponent(email) : ''}&ctz=America/Los_Angeles`;
+      window.open(gcalUrl, '_blank', 'noopener,noreferrer');
+      meetingFeedback.textContent = 'Opening Google Calendar with your pre filled event.';
+      meetingFeedback.classList.remove('hidden');
+    });
+
+    // ==================== THREE.JS 3D WIREFRAME SKYSCRAPER ====================
+    let scene, camera, renderer, buildingGroup, particles;
+    let mouseX = 0, mouseY = 0;
+
+    function initScene() {
+      const container = document.getElementById('three-container');
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x090C11, 0.035);
+
+      camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(12, 7.6, 15);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0x1e293b, 0.85));
+      const amberKey = new THREE.DirectionalLight(0xF59E0B, 1.5);
+      amberKey.position.set(10, 16, 8);
+      scene.add(amberKey);
+      const cyanRim = new THREE.DirectionalLight(0x38BDF8, 1.3);
+      cyanRim.position.set(-10, 6, -9);
+      scene.add(cyanRim);
+
+      const gridHelper = new THREE.GridHelper(34, 34, 0x38BDF8, 0x1E2633);
+      gridHelper.material.opacity = 0.24;
+      gridHelper.material.transparent = true;
+      gridHelper.position.y = -0.1;
+      scene.add(gridHelper);
+
+      buildingGroup = new THREE.Group();
+      scene.add(buildingGroup);
+
+      const cyanEdgeMat = new THREE.LineBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0.28 });
+      const amberEdgeMat = new THREE.LineBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.48 });
+      const colMat = new THREE.LineBasicMaterial({ color: 0x9CA3AF, transparent: true, opacity: 0.2 });
+
+      const levels = 9;
+      const spacing = 1.02;
+      for (let i = 0; i < levels; i++) {
+        const taper = i >= levels - 2 ? 0.72 : (i >= levels - 4 ? 0.88 : 1);
+        const geo = new THREE.BoxGeometry(4.6 * taper, 0.08, 4.6 * taper);
+        const edges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(geo),
+          i >= levels - 2 ? amberEdgeMat : cyanEdgeMat
+        );
+        edges.position.y = i * spacing;
+        buildingGroup.add(edges);
+      }
+
+      const colHeight = (levels - 3) * spacing;
+      const offsets = [-2.25, 0, 2.25];
+      offsets.forEach(x => {
+        offsets.forEach(z => {
+          if (x === 0 && z === 0) return;
+          const pts = [new THREE.Vector3(x, 0, z), new THREE.Vector3(x, colHeight, z)];
+          buildingGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), colMat));
+        });
+      });
+
+      const particleCount = 150;
+      const particleGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 22;
+        positions[i * 3 + 1] = Math.random() * 12;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 22;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0x38BDF8,
+        size: 0.085,
+        transparent: true,
+        opacity: 0.48,
+      });
+      particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
+
+      buildingGroup.position.x = window.innerWidth >= 1024 ? 4.6 : 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        buildingGroup.position.x = window.innerWidth >= 1024 ? 4.6 : 0;
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.00014;
+      const targetRotY = t + (scrollProgress * Math.PI * 0.95) + (mouseX * 0.28);
+      buildingGroup.rotation.y += (targetRotY - buildingGroup.rotation.y) * 0.04;
+
+      if (particles) particles.rotation.y = t * 0.25;
+
+      const targetCamY = 7.6 - mouseY * 0.9 + scrollProgress * 1.6;
+      camera.position.y += (targetCamY - camera.position.y) * 0.04;
+      camera.lookAt(buildingGroup.position.x * 0.22, 3.4, 0);
+
+      renderer.render(scene, camera);
+    }
+
+    window.onload = function () {
+      try {
+        initScene();
+        animate();
+      } catch (err) {
+        console.warn('3D scene fallback:', err);
+      }
+    };
+  </script>
+</body>
+</html>
